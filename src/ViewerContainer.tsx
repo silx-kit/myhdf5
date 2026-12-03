@@ -6,11 +6,13 @@ import { Redirect } from 'wouter';
 import FileErrorFallback from './FileErrorFallback';
 import Loader from './Loader';
 import LocalFileViewer from './LocalFileViewer';
-import RemoteFileViewer, { FETCH_BUFFER_KEY } from './RemoteFileViewer';
+import RemoteFileViewer from './RemoteFileViewer';
 import { FileService, useStore } from './stores';
-import { resolveFileUrl } from './utils';
-
-export const RESOLVE_FILE_URL_KEY = Symbol('resolveFileUrl');
+import {
+  FETCH_BUFFER_KEY,
+  RESOLVE_FILE_URL_KEY,
+  resolveFileUrl,
+} from './utils';
 
 interface Props {
   fileUrl: string;

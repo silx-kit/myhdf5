@@ -5,6 +5,9 @@ import {
 } from './services/utils';
 import { FileService, type H5File, type RemoteFile } from './stores';
 
+export const RESOLVE_FILE_URL_KEY = Symbol('resolveFileUrl');
+export const FETCH_BUFFER_KEY = Symbol('fetchBuffer');
+
 export function getViewerLink(href: string): string {
   const urlParam = new URLSearchParams({ url: href });
   return `/view?${urlParam.toString()}`;
