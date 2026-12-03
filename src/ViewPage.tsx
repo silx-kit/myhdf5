@@ -1,11 +1,13 @@
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 import { clear } from 'suspend-react';
 import { Redirect, useSearchParams } from 'wouter';
 
 import Loader from './Loader';
 import ResolutionErrorFallback from './ResolutionErrorFallback';
-import ViewerContainer, { RESOLVE_FILE_URL_KEY } from './ViewerContainer';
+import { RESOLVE_FILE_URL_KEY } from './utils';
+
+const ViewerContainer = lazy(async () => import('./ViewerContainer'));
 
 function ViewPage() {
   const [searchParams] = useSearchParams();
@@ -25,7 +27,7 @@ function ViewPage() {
         clear([fileUrl, RESOLVE_FILE_URL_KEY]); // clear suspend cache
       }}
     >
-      <Suspense fallback={<Loader message="Processing file URL..." />}>
+      <Suspense fallback={<Loader message="Loading..." />}>
         <ViewerContainer fileUrl={fileUrl} />
       </Suspense>
     </ErrorBoundary>

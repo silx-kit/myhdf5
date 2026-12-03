@@ -1,4 +1,6 @@
-import { App } from '@h5web/app';
+import '@h5web/app/styles.css';
+
+import { App, enableBigIntSerialization } from '@h5web/app';
 import { H5WasmLocalFileProvider } from '@h5web/h5wasm';
 import { ErrorBoundary } from 'react-error-boundary';
 
@@ -6,6 +8,8 @@ import FileErrorFallback from './FileErrorFallback';
 import { getPlugin } from './plugin-utils';
 import { type LocalFile } from './stores';
 import { buildMailto, FEEDBACK_MESSAGE } from './utils';
+
+enableBigIntSerialization();
 
 interface Props {
   file: LocalFile;

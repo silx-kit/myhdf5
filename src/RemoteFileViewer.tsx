@@ -1,4 +1,6 @@
-import { App } from '@h5web/app';
+import '@h5web/app/styles.css';
+
+import { App, enableBigIntSerialization } from '@h5web/app';
 import { H5WasmBufferProvider } from '@h5web/h5wasm';
 import { ErrorBoundary } from 'react-error-boundary';
 import { suspend } from 'suspend-react';
@@ -7,9 +9,9 @@ import { fetchBuffer } from './fetch-utils';
 import FileErrorFallback from './FileErrorFallback';
 import { getPlugin } from './plugin-utils';
 import { type RemoteFile } from './stores';
-import { buildMailto, FEEDBACK_MESSAGE } from './utils';
+import { buildMailto, FEEDBACK_MESSAGE, FETCH_BUFFER_KEY } from './utils';
 
-export const FETCH_BUFFER_KEY = Symbol('fetchBuffer');
+enableBigIntSerialization();
 
 interface Props {
   file: RemoteFile;
