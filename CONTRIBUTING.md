@@ -84,7 +84,9 @@ Most editors support fixing and formatting files automatically on save. The
 configuration for VSCode is provided out of the box, so all you need to do is
 install the recommended extensions.
 
-## Deployment
+## Deployment and release
 
-- The project's `main` branch is manually deployed to
-  [Netlify](https://www.netlify.com/).
+The project's `main` branch is continuously deployed to GitHub Pages.
+
+To make an official release, simply create and push a tag named `YYYY.MM.DD` and
+publish new release notes.
